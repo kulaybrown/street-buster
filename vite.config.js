@@ -1,64 +1,28 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import fs from "node:fs";
-import fsp from "node:fs/promises";
-import path from "node:path";
 
-
-async function copyDirRecursive(srcDir, destDir) {
-  await fsp.mkdir(destDir, { recursive: true });
-  const entries = await fsp.readdir(srcDir, { withFileTypes: true });
-
-  await Promise.all(
-    entries.map(async (entry) => {
-      const srcPath = path.join(srcDir, entry.name);
-      const destPath = path.join(destDir, entry.name);
-
-      if (entry.isDirectory()) {
-        await copyDirRecursive(srcPath, destPath);
-        return;
-      }
-
-      if (entry.isFile()) {
-        await fsp.copyFile(srcPath, destPath);
-        return;
-      }
-
-      // Ignore symlinks/special files.
-    }),
-  );
-}
-
-export default defineConfig({
-  plugins: [
-    react(),
-    {
-      name: "copy-root-assets",
-      apply: "build",
-      async closeBundle() {
-        // Ensure any direct URL references like /assets/... work in production builds.
-        const rootAssetsDir = path.resolve(process.cwd(), "assets");
-        const outAssetsDir = path.resolve(process.cwd(), "dist", "assets");
-
-        if (!fs.existsSync(rootAssetsDir)) {
-          // Nothing to copy.
-          return;
-        }
-
-        // Merge-copy root assets into dist/assets.
-        // Do NOT delete dist/assets here, because Vite is also generating build outputs there.
-        // Copy logic will overwrite files with the same name to keep assets up-to-date.
-        await copyDirRecursive(rootAssetsDir, outAssetsDir);
-
-      },
+/** `--mode run` makes the RUN.world version. Everything else is the plain web version, which contains none of the RUN SDK. */
+export default defineConfig(async ({ command, mode }) => {
+  const run = mode === "run";
+  // RUN serves the game from a folder it picks, GitHub Pages from https://<user>.github.io/street-buster/.
+  const place = run ? { base: "./", outDir: "dist-run" } : { base: "/street-buster/", outDir: "dist" };
+  const plugins = [react()];
+  if (run) {
+    // RUN can lend its own copy of React to a game. Ours travels with the game, so it can't change underneath it.
+    process.env.RUNDOT_GAME_DISABLE_EMBEDDED_LIBS ??= "true";
+    const sdk = await import("@series-inc/rundot-game-sdk/vite");
+    plugins.push(sdk.rundotGameLibrariesPlugin());
+    if (command === "serve") plugins.push(sdk.rundotGamePlaygroundPlugin());
+  }
+  return {
+    plugins,
+    base: place.base,
+    resolve: { alias: { "@platform": fileURLToPath(new URL(`./src/platform/${run ? "run" : "web"}.js`, import.meta.url)) } },
+    build: {
+      outDir: place.outDir,
+      // Fonts stay separate files instead of being inlined into the CSS.
+      assetsInlineLimit: 0,
     },
-  ],
-  base: "/street-buster/",
-  // Ensure Vite generates asset URLs compatible with GitHub Pages subpath.
-  // (Without this, assets like /assets/... may 404, leaving a blank/white page.)
-  build: {
-    assetsDir: "assets",
-  },
+  };
 });
-
-

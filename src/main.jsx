@@ -1,10 +1,9 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource/vt323/latin-400.css";
 import App from "./App.jsx";
-import "../game.css";
+import { watchHands } from "./platform/pad";
+import "./ui/styles.css";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+watchHands();
+createRoot(document.getElementById("root")).render(<App />);

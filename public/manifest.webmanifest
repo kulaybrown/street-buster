@@ -1,10 +1,16 @@
 {
-  "name": "Street Buster Bonus Game",
-  "short_name": "Street Buster",
+  "name": "Bonus Game",
+  "short_name": "Bonus Game",
+  "description": "A pixel-art brawler where every stage is the bonus stage.",
+  "categories": ["games", "entertainment"],
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#0a0b10",
-  "theme_color": "#111111",
-  "description": "A Street Fighter-inspired bonus game with character and stage selection."
+  "orientation": "any",
+  "background_color": "#0d0a1a",
+  "theme_color": "#0d0a1a",
+  "icons": [
+    { "src": "art/ui/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "art/ui/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
-

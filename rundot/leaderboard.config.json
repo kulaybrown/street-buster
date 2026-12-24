@@ -1,0 +1,50 @@
+{
+  "requiresToken": false,
+  "scoreOrder": "highest",
+  "minScore": 1,
+  "maxScore": 100000000,
+  "minDurationSec": 5,
+  "maxDurationSec": 7200,
+  "modes": {
+    "alley": {
+      "displayName": "Crate Crusher"
+    },
+    "garage": {
+      "displayName": "Hot Hatch"
+    },
+    "docks": {
+      "displayName": "Barrel Blitz"
+    },
+    "site": {
+      "displayName": "Wall Breaker"
+    },
+    "neon": {
+      "displayName": "Arcade Riot"
+    },
+    "scrapyard": {
+      "displayName": "Muscle Meltdown"
+    },
+    "cage": {
+      "displayName": "Cursed Idol"
+    },
+    "foundry": {
+      "displayName": "Scrap Titan"
+    },
+    "rush": {
+      "displayName": "Rush Mode"
+    }
+  },
+  "periods": {
+    "weekly": {
+      "displayName": "This Week",
+      "type": "weekly"
+    },
+    "alltime": {
+      "displayName": "All Time",
+      "type": "alltime"
+    }
+  },
+  "antiCheat": {
+    "enableRateLimit": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "gameId": "YkomXOFdflSsdRV5OI7A",
+  "relativePathToDistFolder": "dist-run",
+  "usesPreloader": false,
+  "fullscreenEnabled": true,
+  "maxDpr": 1.5,
+  "orientation": "both",
+  "platformFit": "both",
+  "keywords": [
+    "arcade",
+    "beat-em-up",
+    "action",
+    "brawler",
+    "fighting",
+    "smash",
+    "destruction",
+    "cars",
+    "pixel-art",
+    "retro",
+    "single-player"
+  ],
+  "kitId": null
+}
